@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice to Text (Whisper)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Voice to Text (Whisper)</h1>
+        <p class="sub">Records up to 60 seconds and transcribes English only.</p>
+      </header>
+
+      <section class="panel">
+        <div class="mic-select-row">
+          <label for="micSelect">Microphone:</label>
+          <select id="micSelect"><option value="">Loading devices...</option></select>
+          <button id="refreshMics" type="button" title="Refresh microphone list">🔄</button>
+        </div>
+        <div class="controls">
+          <button id="micBtn" class="mic" type="button" aria-label="Start recording">
+            <span id="micIcon" class="mic-icon">●</span>
+            <span id="micLabel">Record</span>
+          </button>
+          <div class="meta">
+            <div id="status" class="status">Idle</div>
+            <div id="timer" class="timer">00:00 / 01:00</div>
+          </div>
+        </div>
+        <canvas id="waveform" class="waveform hidden"></canvas>
+
+        <div class="result">
+          <label for="output">Transcription</label>
+          <textarea id="output" rows="8" placeholder="Your transcription will appear here..." readonly></textarea>
+          <div class="links">
+            <a id="audioLink" href="#" target="_blank" rel="noreferrer" class="hidden">Open stored audio</a>
+          </div>
+          <audio id="audioPlayer" class="hidden" controls></audio>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <small>Backend: <code id="backendUrl"></code></small>
+      </footer>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
